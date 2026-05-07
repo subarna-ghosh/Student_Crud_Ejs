@@ -1,0 +1,32 @@
+body {
+  background-color: #f6dfd1;
+}
+
+.table-container {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  color: #2c2e32;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.btn-group-custom a {
+  margin-right: 10px;
+}
+
+table thead {
+  background-color: #212529;
+  color: #fff;
+}
+
+table tbody tr:hover {
+  background-color: #f1f3f5;
+  transition: 0.3s;
+}

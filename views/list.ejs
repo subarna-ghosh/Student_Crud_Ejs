@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- Font awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="/css/list.css" />
+    <title>Student List</title>
+  </head>
+
+  <body>
+    <div class="container mt-5">
+      <div class="table-container">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="mb-0">Student List</h1>
+
+          <div class="btn-group-custom">
+            <a href="/api/viewForm" class="btn btn-success"><i class="fa-solid fa-plus"></i> Add</a>
+            <a href="/api/trash" class="btn btn-warning text-white"><i class="fa-solid fa-trash"></i>Trash</a>
+          </div>
+        </div>
+
+        <!-- connect-flash -->
+        <% if (success.length > 0) { %>
+          <div class="alert alert-info">
+             <%= success[0] %>
+          </div>
+        <% } %>
+
+        <% if (error.length > 0) { %>
+          <div class="alert alert-danger">
+             <%= error[0] %>
+          </div>
+        <% } %>
+
+        <!-- Table -->
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle text-center">
+            <thead>
+              <tr>
+                <th>Sl.no</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th colspan="3">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <%if(data.length===0){%>
+              <tr>
+                <td colspan="6">No data Found</td>
+              </tr>
+
+              <%}else{%>
+
+
+                <!-- <%let i=1%> -->
+                <%for(let student of data){%>
+                <tr>
+                  <!-- <%let str=student._id.toString();
+                    let masked='*'.repeat(str.length-4)+str.slice(-4)
+                  %> -->
+                <td><%='****'+student._id.toString().slice(-4)%></td>
+                <td><%=student.name%></td>
+                <td><%=student.email%></td>
+                <td><%=student.phone%></td>
+                <td><%=student.city%></td>
+                <td class="action-btns">
+                  <a href="/api/editView/<%= student._id %>" class="btn btn-sm btn-primary">Edit</a>
+                  <a href="/api/softDelete/<%= student._id %>" class="btn btn-sm btn-info text-white">Soft Delete</a>
+                  <a href="/api/hardDelete/<%= student._id%>" class="btn btn-sm btn-danger">Hard Delete</a>
+                </td>
+              </tr>
+              <%}%>
+
+              <%}%>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
